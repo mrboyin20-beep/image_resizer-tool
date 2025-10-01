@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Pro Neon Image Resizer | PX to CM Converter Tool</title>
+    
+    <meta name="description" content="Ultimate Pro Neon Image Resizer: तस्वीरों को सटीक PX, CM या अन्य यूनिट्स में resize करें। High-quality output और fast processing के लिए सबसे अच्छा ऑनलाइन टूल।">
+
+    <style>
+        /* === 1. NEON ANIMATION KEYFRAMES === */
+        @keyframes neon-glow {
+            0%, 100% { box-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 40px rgba(0,255,255,0.7); }
+            50% { box-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF, 0 0 20px rgba(0,255,255,0.4); }
+        }
+        @keyframes btn-flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: 0 0 3px #fff, 0 0 8px #9933FF; }
+            20%, 24%, 55% { text-shadow: none; }
+        }
+
+        /* === 2. GLOBAL STYLES (BACKGROUND & FONT) === */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap'); 
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #0f001f 0%, #000005 100%);
+            color: #e6edf3;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* === 3. MAIN CONTAINER (THE NEON BOX) === */
+        .app-container {
+            background: linear-gradient(135deg, rgba(20,0,40,0.9) 0%, rgba(0,0,10,0.9) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid #00FFFF;
+            position: relative;
+            overflow: hidden;
+            animation: neon-glow 3s infinite alternate;
+        }
+
+        /* हेडर और टेक्स्ट इफ़ेक्ट */
+        .header h1 {
+            color: #fff;
+            font-size: 3em;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 30px rgba(0,255,255,0.7);
+        }
+        .tagline {
+            color: #99FFFF;
+            margin-bottom: 35px;
+            font-size: 0.9em;
+        }
+
+        /* कार्ड स्टाइलिंग */
+        .card {
+            background-color: rgba(20, 0, 40, 0.7);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0,255,255,0.3);
+            box-shadow: inset 0 0 8px rgba(204,102,255,0.2);
+        }
+        .card h2 {
+            color: #CC66FF;
+            text-shadow: 0 0 5px #CC66FF;
+            border-bottom: 2px solid rgba(204,102,255,0.5);
+            padding-bottom: 8px;
+            display: inline-block;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* === 4. BUTTON STYLES (GRADIENT + BLINKING) === */
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #00FFFF 0%, #9933FF 100%); 
+            color: #000;
+            animation: btn-flicker 4s infinite;
+        }
+        .btn .icon { margin-right: 10px; }
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 15px rgba(0,255,255,0.8), 0 0 30px rgba(153,51,255,0.8);
+            background: linear-gradient(135deg, #33FFFF 0%, #BB66FF 100%); 
+        }
+
+        /* === 5. INPUTS & GRID LAYOUT === */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #99FFFF;
+        }
+
+        .input-control, .full-input {
+            display: flex;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0,255,255,0.4);
+        }
+        .input-control input[type="number"], .full-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: #00FFFF;
+            font-weight: bold;
+            outline: none;
+        }
+        .input-control select {
+            padding: 12px 15px;
+            border: none;
+            background-color: rgba(30, 0, 60, 0.9);
+            color: #fff;
+            cursor: pointer;
+            outline: none;
+            border-left: 1px solid rgba(0,255,255,0.4);
+        }
+
+        /* चेकबॉक्स */
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            font-size: 1em;
+            cursor: pointer;
+            color: #99FFFF;
+        }
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        /* फाइल जानकारी और मैसेज एरिया */
+        .file-info {
+            margin-top: 15px;
+            color: #00FFFF;
+            font-style: italic;
+            padding: 8px;
+            border-top: 1px dashed rgba(0,255,255,0.4);
+        }
+        .message-area {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.95em;
+            border: 1px solid #99FFFF; 
+        }
+
+        /* AdSense Slots Styling */
+        .ad-slot {
+            margin: 20px 0;
+            padding: 5px;
+            border: 1px solid rgba(153, 51, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* नया Info Section Styling */
+        .info-section {
+            background-color: rgba(20, 0, 40, 0.5);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+            text-align: left;
+            border: 1px solid #CC66FF30;
+        }
+        .info-section h3 {
+            color: #00FFFF;
+            text-shadow: 0 0 5px #00FFFF50;
+            border-bottom: 1px dashed #00FFFF30;
+            padding-bottom: 5px;
+        }
+        .info-section p, .info-section a {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 0.9em;
+        }
+        .info-section a {
+            color: #FF66FF; /* Contact Link Color */
+            text-decoration: none;
+        }
+        .info-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* उपयोगिता क्लास */
+        .hidden { display: none; }
+        .divider { border: 0; border-top: 1px solid rgba(204,102,255,0.4); margin: 20px 0; }
+        
+        /* मीडिया क्वेरी */
+        @media (max-width: 650px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .app-container { padding: 25px; }
+            .header h1 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>⚡ Ultimate Image Resizer</h1>
+            <p class="tagline">तस्वीरों को सटीक $\text{PX}$ या $\text{CM}$ में रिसाइज़ करें, गुणवत्ता को कंट्रोल करें।</p>
+        </header>
+
+        <div class="ad-slot top-banner">
+            <p style="color:#aaa; font-size:0.8em;">[विज्ञापन यहाँ दिखाई देगा - AdSense Slot 1]</p>
+            <ins class="adsbygoogle"
+                style="display:block; text-align:center;"
+                data-ad-client="ca-pub-XXXXXXXXXXXXX" 
+                data-ad-slot="XXXXXXXXX" 
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+        <section class="card upload-section">
+            <input type="file" id="imageUploader" accept="image/*" style="display: none;">
+            <button class="btn btn-primary" onclick="document.getElementById('imageUploader').click()">
+                <span class="icon">🖼️</span> तस्वीर अपलोड करें
+            </button>
+            <div id="fileName" class="file-info">फ़ाइल चुनें या यहाँ ड्रैग करें।</div>
+        </section>
+
+        <section class="card controls-section hidden" id="controlsSection">
+            <h2>रिसाइज़ पैरामीटर्स (Resize Parameters)</h2>
+            
+            <div class="options-grid">
+                <div class="input-group">
+                    <label for="newWidth">चौड़ाई (Width):</label>
+                    <div class="input-control">
+                        <input type="number" id="newWidth" value="800">
+                        <select id="widthUnit">
+                            <option value="px" selected>PX</option>
+                            <option value="cm">CM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="newHeight">ऊँचाई (Height):</label>
+                    <div class="input-control">
+                        <input type="number" id="newHeight" value="600">
+                        <select id="heightUnit">
+                            <option value="px" selected>PX</option>
+                            <option value="cm">CM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="keepAspect" checked> 
+                एस्पेक्ट रेश्यो बनाए रखें (Lock Aspect Ratio)
+            </label>
+            
+            <hr class="divider">
+
+            <h2>आउटपुट सेटिंग्स (Output Settings)</h2>
+            <div class="options-grid">
+                <div class="input-group">
+                    <label for="quality">गुणवत्ता (Quality 10-100):</label>
+                    <input type="number" id="quality" value="90" min="10" max="100" class="full-input">
+                </div>
+
+                <div class="input-group">
+                    <label for="formatSelector">फ़ॉर्मेट (Format):</label>
+                    <select id="formatSelector" class="full-input">
+                        <option value="image/jpeg">JPG (बेहतर साइज़)</option>
+                        <option value="image/png">PNG (बेहतर गुणवत्ता)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary" id="resizeBtn">
+                <span class="icon">🚀</span> इमेज रिसाइज़ और डाउनलोड करें
+            </button>
+        </section>
+
+        <div class="ad-slot bottom-banner">
+            <p style="color:#aaa; font-size:0.8em;">[विज्ञापन यहाँ दिखाई देगा - AdSense Slot 2]</p>
+            <ins class="adsbygoogle"
+                style="display:block; text-align:center;"
+                data-ad-client="ca-pub-XXXXXXXXXXXXX"
+                data-ad-slot="XXXXXXXXX"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+        <div class="message-area" id="messageArea"></div>
+        
+        <div class="info-section">
+            <h3>About This Pro Image Resizer Tool</h3>
+            <p>यह **Ultimate Pro Neon Image Resizer** टूल आपको $\text{pixels}$ ($\text{PX}$) और $\text{centimeters}$ ($\text{CM}$) दोनों में अपनी तस्वीरों को सटीक रूप से रिसाइज़ करने की सुविधा देता है। यह क्लाइंट-साइड $\text{tool}$ ($\text{आपके}$ $\text{Browser}$ $\text{में}$) $\text{fast}$ और $\text{secure}$ $\text{processing}$ सुनिश्चित करता है, क्योंकि आपकी $\text{Images}$ कभी हमारे $\text{Server}$ पर $\text{Upload}$ नहीं होती हैं। उच्च गुणवत्ता वाले $\text{JPG}$ और $\text{PNG}$ $\text{Output}$ के लिए $\text{Aspect}$ $\text{Ratio}$ $\text{Lock}$ और $\text{Quality}$ $\text{Control}$ का उपयोग करें।</p>
+            <p>
+                **Contact Us:**
+                <a href="mailto:mrboy.in20@gmail.com">mrboy.in20@gmail.com</a>
+            </p>
+        </div>
+        </div>
+
+    <script>
+        const imageUploader = document.getElementById('imageUploader');
+        const fileNameDisplay = document.getElementById('fileName');
+        const controlsSection = document.getElementById('controlsSection');
+        const resizeBtn = document.getElementById('resizeBtn');
+
+        const newWidthInput = document.getElementById('newWidth');
+        const newHeightInput = document.getElementById('newHeight');
+        const widthUnitSelector = document.getElementById('widthUnit');
+        const heightUnitSelector = document.getElementById('heightUnit');
+
+        const keepAspectCheckbox = document.getElementById('keepAspect');
+        const qualityInput = document.getElementById('quality');
+        const formatSelector = document.getElementById('formatSelector');
+        const messageArea = document.getElementById('messageArea');
+
+        let uploadedImage = null; 
+        let originalRatio = 1; 
+        const DPI = 96;
+
+        function cmToPx(cm) { return (cm * DPI) / 2.54; }
+        function pxToCm(px) { return (px * 2.54) / DPI; }
+
+        const setMsgStyle = (bgColor, color, borderColor, text) => {
+            messageArea.style.backgroundColor = bgColor; 
+            messageArea.style.color = color;
+            messageArea.style.borderColor = borderColor;
+            messageArea.textContent = text;
+        };
+
+        // 1. इमेज अपलोड
+        imageUploader.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                fileNameDisplay.textContent = `✅ फ़ाइल: ${file.name} | साइज़: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+                controlsSection.classList.remove('hidden');
+                setMsgStyle('transparent', '#99FFFF', '#99FFFF', 'इमेज लोड हो गई है। अब सेटिंग्स बदलें।');
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        uploadedImage = img;
+                        originalRatio = img.width / img.height;
+                        
+                        newWidthInput.value = img.width;
+                        newHeightInput.value = img.height;
+                        widthUnitSelector.value = 'px';
+                        heightUnitSelector.value = 'px';
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                fileNameDisplay.textContent = 'फ़ाइल चुनें या यहाँ ड्रैग करें।';
+                controlsSection.classList.add('hidden');
+                uploadedImage = null;
+            }
+        });
+
+        // 2. यूनिट और वैल्यू अपडेट लॉजिक
+        function updateDimensions(sourceInput, sourceUnitSelector, isWidth) {
+            if (!uploadedImage) return;
+
+            const targetInputId = isWidth ? 'newHeight' : 'newWidth';
+            const targetUnitSelectorId = isWidth ? 'heightUnit' : 'widthUnit';
+
+            const otherInput = document.getElementById(targetInputId);
+            const otherUnitSelector = document.getElementById(targetUnitSelectorId);
+
+            let currentValue = parseFloat(sourceInput.value);
+            let currentUnit = sourceUnitSelector.value;
+            let pxValue;
+
+            if (currentUnit === 'cm') {
+                pxValue = cmToPx(currentValue);
+            } else {
+                pxValue = currentValue;
+            }
+
+            if (keepAspectCheckbox.checked) {
+                const otherPxValue = isWidth ? Math.round(pxValue / originalRatio) : Math.round(pxValue * originalRatio);
+                
+                if (otherUnitSelector.value === 'cm') {
+                    otherInput.value = pxToCm(otherPxValue).toFixed(2);
+                } else {
+                    otherInput.value = otherPxValue;
+                }
+            }
+        }
+
+        // इवेंट लिसनर्स
+        [newWidthInput, widthUnitSelector].forEach(el => 
+            el.addEventListener('input', () => updateDimensions(newWidthInput, widthUnitSelector, true))
+        );
+        [newHeightInput, heightUnitSelector].forEach(el => 
+            el.addEventListener('input', () => updateDimensions(newHeightInput, heightUnitSelector, false))
+        );
+
+        keepAspectCheckbox.addEventListener('change', () => {
+            if (keepAspectCheckbox.checked) {
+                updateDimensions(newWidthInput, widthUnitSelector, true);
+            }
+        });
+
+
+        // 4. रिसाइज़ और डाउनलोड
+        resizeBtn.addEventListener('click', () => {
+            if (!uploadedImage) {
+                setMsgStyle('rgba(110, 20, 20, 0.4)', '#ff0000', '#ff0000', '❌ कृपया पहले एक तस्वीर अपलोड करें।');
+                return;
+            }
+            
+            let finalWidth = parseFloat(newWidthInput.value);
+            let finalHeight = parseFloat(newHeightInput.value);
+
+            if (widthUnitSelector.value === 'cm') finalWidth = cmToPx(finalWidth);
+            if (heightUnitSelector.value === 'cm') finalHeight = cmToPx(finalHeight);
+            
+            finalWidth = Math.round(finalWidth);
+            finalHeight = Math.round(finalHeight);
+
+            if (finalWidth <= 0 || finalHeight <= 0) {
+                setMsgStyle('rgba(110, 20, 20, 0.4)', '#ff0000', '#ff0000', '❌ चौड़ाई और ऊँचाई 0 से अधिक होनी चाहिए।');
+                return;
+            }
+            
+            // Processing message
+            setMsgStyle('rgba(133, 100, 4, 0.4)', '#ffff00', '#ffff00', '⏳ इमेज रिसाइज़ हो रही है... कृपया प्रतीक्षा करें।');
+
+            const canvas = document.createElement('canvas');
+            canvas.width = finalWidth;
+            canvas.height = finalHeight;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(uploadedImage, 0, 0, finalWidth, finalHeight);
+
+            const imageFormat = formatSelector.value;
+            const imageQuality = parseInt(qualityInput.value) / 100;
+
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                     setMsgStyle('rgba(110, 20, 20, 0.4)', '#ff0000', '#ff0000', '❌ इमेज को प्रोसेस करने में कोई त्रुटि आई।');
+                     return;
+                }
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const fileExt = imageFormat === 'image/jpeg' ? 'jpg' : 'png';
+                a.download = `pro_resized_${finalWidth}x${finalHeight}.${fileExt}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url); 
+
+                // Success message
+                setMsgStyle('rgba(35, 134, 54, 0.4)', '#00ff00', '#00ff00', 
+                    `✅ सफलता! ${blob.size > 1024 ? (blob.size / 1024).toFixed(2) + ' KB' : blob.size + ' Bytes'} की रिसाइज़ की गई तस्वीर डाउनलोड हो गई है।`);
+
+            }, imageFormat, imageFormat === 'image/jpeg' ? imageQuality : undefined); 
+        });
+    </script>
+</body>
+</html>
